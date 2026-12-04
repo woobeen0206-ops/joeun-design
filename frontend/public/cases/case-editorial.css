@@ -53,15 +53,70 @@
 .case-viewer-controls button:hover { background:#25372f; color:#fff; }
 .case-index { margin-top:clamp(92px,12vw,170px); padding-top:clamp(74px,9vw,128px); border-top:1px solid var(--line); }
 .case-index .section-heading { max-width:780px; }
+.design-preview-section .section-heading > p { margin-top:32px; }
 .case-index .case-tabs { margin-bottom:0; }
+.project-filters { display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; padding-top:18px; border-top:1px solid var(--line); }
+.project-filters button { display:flex; align-items:baseline; gap:10px; padding:10px 2px; border:0; border-bottom:1px solid transparent; background:transparent; color:var(--soft); font-size:.72rem; letter-spacing:.05em; }
+.project-filters button b { font-size:.68rem; font-weight:650; letter-spacing:.08em; }
+.project-filters button span { font-size:.72rem; letter-spacing:0; }
+.project-filters button[aria-pressed="true"] { border-color:var(--ink); color:var(--ink); }
+.project-card[hidden] { display:none; }
 @media(max-width:1000px) { .case-viewer { grid-template-columns:1fr; } .case-viewer-photo img { max-height:640px; } }
 @media(max-width:640px) {
-  .case-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; }
+  .case-tabs {
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(82vw,1fr);
+    grid-template-columns:none;
+    gap:24px 14px;
+    margin-right:calc(var(--pad) * -1);
+    padding-right:var(--pad);
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+  }
+  .case-tabs .project-card {
+    grid-column:auto;
+    width:100%;
+    min-width:0;
+    scroll-snap-align:start;
+  }
+  .project-card-copy {
+    display:block;
+    width:100%;
+    min-width:0;
+    padding-top:12px;
+  }
+  .project-card-copy strong,
+  .project-card-copy small {
+    display:block;
+    max-width:100%;
+    white-space:normal;
+    word-break:keep-all;
+    overflow-wrap:normal;
+  }
   .project-card-copy strong { font-size:.85rem; }
-  .project-card-copy small { font-size:.65rem; }
+  .project-card-copy small { margin-top:6px; font-size:.65rem; }
+  .card-carousel-meta { width:100%; }
   .case-photo-guide { display:block; margin-top:34px; }
   .case-photo-guide p { margin-top:6px; }
+  .project-filters { flex-wrap:nowrap; gap:18px; margin-right:calc(var(--pad) * -1); padding-right:var(--pad); overflow-x:auto; scrollbar-width:none; }
+  .project-filters::-webkit-scrollbar { display:none; }
+  .project-filters button { flex:0 0 auto; }
   #caseGallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px; }
   .case-viewer-copy { padding:24px; }
   .case-viewer-category { margin-top:24px; }
+}
+
+/* This stylesheet is loaded after the main redesign stylesheet, so keep the
+   same safety net here too. It prevents the editorial three-column default
+   from narrowing card copy at tablet and narrow-laptop widths. */
+@media (min-width:641px) and (max-width:1400px) {
+  .case-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .case-tabs .project-card,
+  .case-tabs .project-card:nth-child(4n+1),
+  .case-tabs .project-card:nth-child(4n+4) { grid-column:span 1; }
+  .project-card-copy { display:block; min-width:0; }
+  .project-card-copy strong,
+  .project-card-copy small { display:block; max-width:100%; white-space:normal; word-break:keep-all; }
+  .project-card-copy small { margin-top:6px; }
 }

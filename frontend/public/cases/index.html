@@ -179,8 +179,8 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
 @media(max-width:640px){.music-toggle{bottom:calc(79px + env(safe-area-inset-bottom));width:44px;min-width:44px;padding:0;justify-content:center;border-radius:50%;font-size:15px}.music-label{display:none}}
 .face-profile{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<link rel="stylesheet" href="redesign.css" />
-<link rel="stylesheet" href="case-editorial.css" />
+<link rel="stylesheet" href="redesign.css?v=20261204-5" />
+<link rel="stylesheet" href="case-editorial.css?v=20261204-5" />
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -195,6 +195,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
   </nav>
   <button class="menu-button" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobile-nav">메뉴</button>
   <nav id="mobile-nav" class="mobile-nav" aria-label="모바일 메뉴" hidden>
+    <button class="mobile-nav-close" type="button" id="mobileNavClose" aria-label="메뉴 닫기">×</button>
     <a href="#projects">시공 사례</a><a href="concept-materials.html">컨셉 · 자재</a><a href="#onsite">시공 과정</a><a href="#studio">스튜디오</a><a href="#process">진행 안내</a>
     <a href="joeun-design-estimate.html">온라인 견적 서비스 준비 중</a>
   </nav>
@@ -217,13 +218,15 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
           <strong>등록 업체</strong>
         </span>
       </div>
-      <h1>주방 동선부터 현관 수납까지,<br />집에 필요한 공사를 정리합니다.</h1>
-      <p>전체 리모델링부터 설비·방수·부분 시공까지.<br />공간의 상태와 생활 방식에 맞춰 공정부터 마감까지 진행합니다.</p>
+      <h1>DESIGN FOR<br />BETTER LIVING</h1>
+      <p>공간의 본질을 이해하고,<br />일상의 가치를 높입니다.</p>
       <a class="line-link light" href="#projects">시공 사례 둘러보기 <span>↘</span></a>
     </div>
     <div class="hero-bottom">
       <p id="heroCaption">사례 01 · 주방</p>
       <div class="hero-controls">
+          <span class="hero-swipe-hint">← 좌우로 넘겨보세요 · 자동 전환</span>
+          <div class="hero-dots" id="heroDots" aria-label="대표 사진 선택"></div>
         <button type="button" id="heroPrev" aria-label="이전 대표 사진">←</button>
         <span id="heroCount">01 / 04</span>
         <button type="button" id="heroNext" aria-label="다음 대표 사진">→</button>
@@ -239,9 +242,9 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
       <div class="section-heading case-detail-intro">
         <div>
           <p class="eyebrow">Completed space · 01</p>
-          <h2>사진으로 먼저 보고,<br />내 집 공사를 가늠해보세요.</h2>
+          <h2>사진으로 먼저 보고,<br />내 집의 기준을 찾아보세요.</h2>
         </div>
-        <p>공간별 사진과 시공 범위를 보며, 우리 집에 필요한 공정과 마감 방향을 먼저 비교해보세요.</p>
+        <p>고객의 취향과 생활을 이해하는 디자인. 보이지 않는 곳까지 완성한 실제 시공 사례를 공간별로 확인해보세요.</p>
       </div>
       <div class="case-photo-guide">
         <span>다른 공간 사진</span>
@@ -261,6 +264,11 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
         </div>
         <p>아파트명과 공간, 시공 범위를 기준으로 직접 시공한 사례를 모았습니다. 사진을 눌러 공정과 마감을 확인해보세요.</p>
       </div>
+      <div class="project-filters" id="projectFilters" aria-label="프로젝트 분류">
+        <button type="button" data-project-filter="ALL" aria-pressed="true"><b>ALL</b><span>전체 프로젝트</span></button>
+        <button type="button" data-project-filter="RESIDENTIAL" aria-pressed="false"><b>RESIDENTIAL</b><span>주거공간</span></button>
+        <button type="button" data-project-filter="COMMERCIAL" aria-pressed="false"><b>COMMERCIAL</b><span>상업공간</span></button>
+      </div>
       <div class="case-tabs" id="caseTabs" role="tablist" aria-label="완성 시공 사례 선택"></div>
     </section>
   </section>
@@ -279,7 +287,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
     </a>
     <div class="concept-entry-copy">
       <p class="eyebrow">Concept &amp; materials</p>
-      <h2 id="concept-entry-title">막연한 취향을<br />자재와 함께 정리해보세요.</h2>
+      <h2 id="concept-entry-title">막연한 취향을<br />자재와 함께 구체화합니다.</h2>
       <p>거실·주방·현관·욕실의 벽지, 바닥, 수납장 조합을 보고 상담 때 원하는 방향을 쉽게 고를 수 있습니다.</p>
       <a class="line-link" href="concept-materials.html">컨셉 사진 · 자재 둘러보기 <span>↗</span></a>
     </div>
@@ -288,7 +296,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
   <section class="page-wrap design-preview-section" id="design-3d" aria-labelledby="design-3d-title">
     <div class="section-heading">
       <div><p class="eyebrow">3D design proposal · 01</p><h2 id="design-3d-title">공사 전, 3D 시안으로<br />우리 공간을 함께 살펴봅니다.</h2></div>
-      <p>말로 설명하기 어려운 공간 구성과 조명, 수납, 마감의 방향을 3D 시안으로 함께 확인합니다. 상담 과정에서 고객님의 의견을 나누고 공사 범위와 선택 사항을 구체적으로 조율합니다. 아래 이미지는 실제 시공 사진이 아닌 설계 시안입니다.</p>
+      <p>말로 설명하기 어려운 공간 구성과 조명, 수납, 마감의 방향을 3D 설계 시안으로 함께 확인합니다. 상담 과정에서 의견을 나누며 공사 범위와 선택 사항을 구체적으로 조율합니다. 아래 이미지는 실제 시공 사진이 아닌 설계 시안입니다.</p>
     </div>
     <div class="design-preview-grid" id="designPreviewGrid"></div>
   </section>
@@ -358,18 +366,19 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
   <span>조은 디자인 · 경기 안산시 단원구 새뿔길 28-1</span>
 </footer>
 <p class="preview-note">시공 사례 사진은 조은 디자인이 시공한 현장에서 촬영했으며, 3D 시안은 별도로 표시합니다.</p>
-<a class="floating-estimate" href="joeun-design-estimate.html">온라인 견적<br />서비스 준비 중 <span>↗</span></a>
 
 <div class="photo-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="photo-title" hidden>
   <div class="modal-panel">
     <div class="modal-head"><p id="modalProject"></p><button type="button" id="modalClose" aria-label="사진·영상 닫기">×</button></div>
-    <div class="modal-media">
+    <div class="modal-media" id="modalMedia" aria-label="사진을 좌우로 밀어 다음 사진 보기">
       <img id="modalImg" alt="" />
       <video id="modalVideo" controls playsinline preload="metadata" hidden></video>
+      <button class="modal-side-button modal-side-prev" type="button" id="modalSidePrev" aria-label="이전 사진">←</button>
+      <button class="modal-side-button modal-side-next" type="button" id="modalSideNext" aria-label="다음 사진">→</button>
     </div>
     <div class="modal-footer">
       <button type="button" id="modalPrev">← 이전</button>
-      <div><h3 id="photo-title"></h3><p id="modalIndex"></p></div>
+      <div><h3 id="photo-title"></h3><p id="modalIndex"></p><small class="swipe-hint">모바일에서는 좌우로 밀어보세요</small></div>
       <button type="button" id="modalNext">다음 →</button>
     </div>
   </div>
@@ -509,12 +518,26 @@ const CASES = [
       ["case08-reference/11-entry-overview.webp", "간접 조명과 수납을 구성한 현관", "현관"],
       ["case08-reference/13-entry-hall.webp", "중문에서 실내로 이어지는 시야", "중문·복도"]
     ]
+  },
+  {
+    id: "commercial-beomgye", category: "COMMERCIAL", tab: "상업공간", no: "09",
+    name: "범계 옥상식당", meta: "상업공간 · 실내 인테리어",
+    photos: [
+      ["commercial-beomgye/01-rooftop-8.jpg", "딥그린 라운지와 월넛 진열장", "라운지"],
+      ["commercial-beomgye/02-dining-wide-7.jpg", "다이닝 공간과 테이블 전경", "다이닝"],
+      ["commercial-beomgye/03-bar-counter-2.jpg", "바 테이블과 홀 전경", "바·다이닝"],
+      ["commercial-beomgye/04-kitchen-1.jpg", "주방과 카운터", "주방"],
+      ["commercial-beomgye/05-ceiling-5.jpg", "천장 조명과 구조", "천장·조명"],
+      ["commercial-beomgye/06-bar-detail-3.jpg", "바 카운터와 수납 디테일", "바·수납"],
+      ["commercial-beomgye/07-lounge-6.jpg", "라운지 조명과 가구 디테일", "라운지"]
+    ]
   }
 ];
 
-const CASE_DISPLAY_ORDER = ["case09", "case03", "case01", "case08", "case02", "case04", "case05", "case06"];
+const CASE_DISPLAY_ORDER = ["case09", "case03", "case01", "case08", "case02", "case04", "case05", "case06", "commercial-beomgye"];
 CASES.sort((a, b) => CASE_DISPLAY_ORDER.indexOf(a.id) - CASE_DISPLAY_ORDER.indexOf(b.id));
 CASES.forEach((item, index) => {
+  item.category = item.category || "RESIDENTIAL";
   const displayNo = String(index + 1).padStart(2, "0");
   item.no = displayNo;
   item.tab = "사례 " + displayNo;
@@ -534,40 +557,105 @@ const ONSITE = [
 const HERO = [
   ["case01-hero.jpg", "주방과 다이닝", "아파트 주방과 다이닝"],
   ["case08-reference/01-living-kitchen-wide.webp", "거실과 주방", "주방과 거실이 이어지는 아파트"],
-  ["case02-02-living2.jpg", "완성된 거실", "리모델링을 마친 아파트 거실"]
+  ["commercial-beomgye/01-rooftop-8.jpg", "딥그린 라운지", "상업공간 딥그린 라운지"],
+  ["commercial-beomgye/03-bar-counter-2.jpg", "바 테이블과 홀", "상업공간 바 테이블과 홀"]
 ];
 
 /* ---------- hero ---------- */
 let heroIdx = 0;
+let heroTimer = null;
 const heroImg = document.getElementById("heroImg");
 const heroCaption = document.getElementById("heroCaption");
 const heroCount = document.getElementById("heroCount");
+const heroDots = document.getElementById("heroDots");
+const mainHero = document.querySelector(".main-hero");
+heroDots.innerHTML = HERO.map((_, index) =>
+  '<button type="button" data-hero-dot="' + index + '" aria-label="대표 사진 ' + String(index + 1).padStart(2, "0") + '" aria-current="' + String(index === 0) + '"></button>'
+).join("");
 function renderHero() {
   const [file, caption, alt] = HERO[heroIdx];
   heroImg.src = A + file;
   heroImg.alt = alt;
   heroCaption.textContent = caption;
   heroCount.textContent = String(heroIdx + 1).padStart(2, "0") + " / " + String(HERO.length).padStart(2, "0");
+  heroDots.querySelectorAll("button").forEach((dot, index) =>
+    dot.setAttribute("aria-current", String(index === heroIdx)));
 }
-document.getElementById("heroPrev").onclick = () => { heroIdx = (heroIdx - 1 + HERO.length) % HERO.length; renderHero(); };
-document.getElementById("heroNext").onclick = () => { heroIdx = (heroIdx + 1) % HERO.length; renderHero(); };
+function scheduleHero() {
+  window.clearTimeout(heroTimer);
+  heroTimer = window.setTimeout(() => {
+    if (document.visibilityState !== "hidden") {
+      heroIdx = (heroIdx + 1) % HERO.length;
+      renderHero();
+    }
+    scheduleHero();
+  }, 3000);
+}
+function setHero(index) {
+  heroIdx = (index + HERO.length) % HERO.length;
+  renderHero();
+  scheduleHero();
+}
+document.getElementById("heroPrev").onclick = () => setHero(heroIdx - 1);
+document.getElementById("heroNext").onclick = () => setHero(heroIdx + 1);
+heroDots.querySelectorAll("button").forEach(dot => {
+  dot.onclick = () => setHero(Number(dot.dataset.heroDot));
+});
+function bindHorizontalSwipe(target, onNext, onPrev) {
+  if (!target) return;
+  let startX = 0;
+  let startY = 0;
+  let startTime = 0;
+  target.addEventListener("pointerdown", event => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    startX = event.clientX;
+    startY = event.clientY;
+    startTime = Date.now();
+    target.setPointerCapture?.(event.pointerId);
+  });
+  target.addEventListener("pointerup", event => {
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.15 && Date.now() - startTime < 900) {
+      (dx < 0 ? onNext : onPrev)();
+    }
+  });
+}
+bindHorizontalSwipe(document.querySelector(".main-hero"),
+  () => setHero(heroIdx + 1),
+  () => setHero(heroIdx - 1));
+mainHero.addEventListener("mouseenter", () => window.clearTimeout(heroTimer));
+mainHero.addEventListener("mouseleave", scheduleHero);
 renderHero();
+scheduleHero();
 
 /* ---------- mobile nav ---------- */
 const menuBtn = document.getElementById("menuBtn");
 const mobileNav = document.getElementById("mobile-nav");
+const mobileNavClose = document.getElementById("mobileNavClose");
+function closeMobileNav() {
+  mobileNav.hidden = true;
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.textContent = "메뉴";
+}
 menuBtn.onclick = () => {
   const open = mobileNav.hidden;
   mobileNav.hidden = !open;
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.textContent = open ? "닫기" : "메뉴";
 };
+mobileNavClose.onclick = closeMobileNav;
 mobileNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  mobileNav.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); menuBtn.textContent = "메뉴";
+  closeMobileNav();
 }));
+document.addEventListener("click", event => {
+  if (mobileNav.hidden || mobileNav.contains(event.target) || menuBtn.contains(event.target)) return;
+  closeMobileNav();
+});
 
 /* ---------- cases ---------- */
 const tabs = document.getElementById("caseTabs");
+const projectFiltersEl = document.getElementById("projectFilters");
 const headingEl = document.getElementById("caseHeading");
 const filtersEl = document.getElementById("spaceFilters");
 const galleryEl = document.getElementById("caseGallery");
@@ -671,7 +759,52 @@ function renderCasePhoto(index) {
     renderCasePhoto((index + 1) % activeProjectPhotos.length);
     document.getElementById("casePhotoNext").focus({preventScroll: true});
   };
+  bindHorizontalSwipe(document.querySelector(".case-viewer-photo"),
+    () => renderCasePhoto((index + 1) % activeProjectPhotos.length),
+    () => renderCasePhoto((index - 1 + activeProjectPhotos.length) % activeProjectPhotos.length));
   galleryStatusEl.textContent = p.category + " · " + p.title;
+}
+
+const cardPhotoIndexes = new Map(CASES.map((_, i) => [i, 0]));
+let activeProjectFilter = "ALL";
+
+function applyProjectFilter(filter) {
+  activeProjectFilter = filter;
+  projectFiltersEl.querySelectorAll("button").forEach(button =>
+    button.setAttribute("aria-pressed", String(button.dataset.projectFilter === filter)));
+  [...tabs.children].forEach((card, index) => {
+    const visible = filter === "ALL" || CASES[index].category === filter;
+    card.hidden = !visible;
+    card.setAttribute("aria-hidden", String(!visible));
+  });
+}
+
+projectFiltersEl.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => applyProjectFilter(button.dataset.projectFilter));
+});
+
+function updateProjectCard(i, nextIndex) {
+  const card = tabs.children[i];
+  const c = CASES[i];
+  const index = (nextIndex + c.photos.length) % c.photos.length;
+  const photo = normalizeMedia(c.photos[index]);
+  cardPhotoIndexes.set(i, index);
+  const image = card.querySelector(".project-card-media img");
+  const title = card.querySelector(".project-card-copy strong");
+  if (image) {
+    image.src = A + photo.src;
+    image.alt = photo.title;
+  }
+  if (title) title.textContent = photo.title;
+  card.querySelectorAll("[data-card-dot]").forEach((dot, dotIndex) => {
+    dot.setAttribute("aria-current", String(dotIndex === index));
+  });
+  const counter = card.querySelector(".card-photo-count");
+  if (counter) counter.textContent = String(index + 1).padStart(2, "0") + " / " + String(c.photos.length).padStart(2, "0");
+}
+
+function stepProjectCard(i, direction) {
+  updateProjectCard(i, cardPhotoIndexes.get(i) + direction);
 }
 
 CASES.forEach((c, i) => {
@@ -679,12 +812,36 @@ CASES.forEach((c, i) => {
   const cover = normalizeMedia(c.photos[0]);
   b.type = "button";
   b.className = "project-card";
+  b.dataset.category = c.category;
   b.setAttribute("role", "tab");
   b.setAttribute("aria-selected", String(i === 0));
   b.setAttribute("aria-label", c.tab + " " + c.name + " 선택");
-  b.innerHTML = '<span class="project-card-media">' + mediaPreview(cover, cover.title) + '</span>' +
+  b.innerHTML = '<span class="project-card-media">' + mediaPreview(cover, cover.title) +
+    (c.photos.length > 1 ? '<span class="card-carousel-prev" data-card-step="-1" role="button" tabindex="0" aria-label="이전 사진">←</span><span class="card-carousel-next" data-card-step="1" role="button" tabindex="0" aria-label="다음 사진">→</span>' : '') +
+    '</span>' +
     '<span class="project-card-copy"><strong>' + escapeHtml(cover.title) + '</strong><small>' +
-    escapeHtml(c.name) + '</small></span>';
+    escapeHtml(c.name) + '</small></span>' +
+    (c.photos.length > 1 ? '<span class="card-carousel-meta"><span class="card-carousel-dots" aria-label="사진 선택">' + c.photos.map((_, photoIndex) => '<span data-card-dot="' + photoIndex + '" aria-current="' + String(photoIndex === 0) + '" role="button" tabindex="0" aria-label="' + String(photoIndex + 1) + '번째 사진"></span>').join('') + '</span><span class="card-photo-count">01 / ' + String(c.photos.length).padStart(2, "0") + '</span></span>' : '');
+  b.querySelectorAll("[data-card-step]").forEach(control => {
+    const move = () => { stepProjectCard(i, Number(control.dataset.cardStep)); };
+    control.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); move(); });
+    control.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); move(); }
+    });
+  });
+  b.querySelectorAll("[data-card-dot]").forEach(dot => {
+    const select = () => { updateProjectCard(i, Number(dot.dataset.cardDot)); };
+    dot.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); select(); });
+    dot.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); select(); }
+    });
+  });
+  let cardStartX = 0;
+  b.querySelector(".project-card-media")?.addEventListener("pointerdown", event => { cardStartX = event.clientX; });
+  b.querySelector(".project-card-media")?.addEventListener("pointerup", event => {
+    const distance = event.clientX - cardStartX;
+    if (Math.abs(distance) >= 48) { event.preventDefault(); event.stopPropagation(); stepProjectCard(i, distance < 0 ? 1 : -1); }
+  });
   b.onclick = () => {
     selectCase(i);
     document.getElementById("selectedProject").scrollIntoView({
@@ -694,6 +851,7 @@ CASES.forEach((c, i) => {
   };
   tabs.appendChild(b);
 });
+applyProjectFilter(activeProjectFilter);
 
 function selectCase(i) {
   current = i;
@@ -883,6 +1041,7 @@ const modalVideo = document.getElementById("modalVideo");
 const modalProject = document.getElementById("modalProject");
 const modalTitle = document.getElementById("photo-title");
 const modalIndex = document.getElementById("modalIndex");
+const modalMedia = document.getElementById("modalMedia");
 let mIdx = null;
 let activeAlbum = null;
 let returnFocus = null;
@@ -944,6 +1103,26 @@ function step(d) { const n = activeAlbum ? activeAlbum.photos.length : activePro
 document.getElementById("modalClose").onclick = closeModal;
 document.getElementById("modalPrev").onclick = () => step(-1);
 document.getElementById("modalNext").onclick = () => step(1);
+document.getElementById("modalSidePrev").onclick = () => step(-1);
+document.getElementById("modalSideNext").onclick = () => step(1);
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeStartTime = 0;
+modalMedia.addEventListener("pointerdown", event => {
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  swipeStartX = event.clientX;
+  swipeStartY = event.clientY;
+  swipeStartTime = Date.now();
+  modalMedia.setPointerCapture?.(event.pointerId);
+});
+modalMedia.addEventListener("pointerup", event => {
+  const dx = event.clientX - swipeStartX;
+  const dy = event.clientY - swipeStartY;
+  const elapsed = Date.now() - swipeStartTime;
+  if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.15 && elapsed < 900) {
+    step(dx < 0 ? 1 : -1);
+  }
+});
 modal.addEventListener("mousedown", e => { if (e.target === modal) closeModal(); });
 window.addEventListener("keydown", e => {
   if (mIdx === null) return;
