@@ -142,12 +142,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .palette { display: flex; margin-top: 28px; gap: 10px; }
 .palette span { display: block; width: 28px; height: 28px; border: 1px solid rgb(37 55 47 / 15%); border-radius: 50%; background: var(--swatch); }
 
-.formula { padding-block: clamp(80px, 10vw, 150px); border-top: 1px solid var(--line); }
-.formula-list { margin: 60px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
-.formula-list li { display: grid; padding: 27px 0; grid-template-columns: 100px minmax(180px, .65fr) 1fr; gap: 25px; border-bottom: 1px solid var(--line); align-items: baseline; }
-.formula-list li > span { color: #9b8469; font: italic 1rem Georgia, serif; }
-.formula-list strong { font-size: 1.1rem; font-weight: 520; }
-.formula-list p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.8; }
 
 .material-source { font-size:.78rem; text-decoration:underline; text-underline-offset:5px; margin-bottom:24px; }
 [hidden] { display:none!important; }
@@ -182,9 +176,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hotspot { --size: 38px; }
   .material-panel { min-height: 0; padding: 28px 22px 34px; }
   .material-group { margin-top: 55px; }
-  .formula-list { margin-top: 40px; }
-  .formula-list li { grid-template-columns: 48px 1fr; gap: 12px 18px; }
-  .formula-list p { grid-column: 2; }
   .site-footer { display: block; }
 }
 

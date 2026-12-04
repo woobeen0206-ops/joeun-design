@@ -30,13 +30,15 @@
 #caseGallery figure,#caseGallery figure:nth-child(n) { grid-column:auto; min-width:0; }
 #caseGallery .photo-button { height:100%; padding-bottom:12px; border-bottom:2px solid var(--line); }
 #caseGallery .photo-button[aria-pressed=true] { border-color:var(--ink); }
-#caseGallery .photo-frame img,#caseGallery figure:nth-child(n) .photo-frame img { height:auto; aspect-ratio:3/2; object-fit:cover; }
+#caseGallery .photo-frame { aspect-ratio:3/2; }
+#caseGallery .photo-frame img,#caseGallery figure:nth-child(n) .photo-frame img { width:100%; height:100%; aspect-ratio:auto; object-fit:cover; }
 #caseGallery .photo-caption { margin-top:9px; padding-top:0; font-size:.78rem; line-height:1.6; }
 #caseGallery .expand { display:none; }
 .case-viewer { display:grid; grid-template-columns:minmax(0,2fr) minmax(280px,.8fr); margin-top:30px; align-items:start; }
 .case-viewer-photo { margin:0; min-width:0; background:#e5e1d7; }
 .case-viewer-photo .photo-button { position:relative; }
-.case-viewer-photo img { width:100%; height:auto; max-height:760px; aspect-ratio:3/2; object-fit:contain; }
+.case-viewer-photo { aspect-ratio:3/2; }
+.case-viewer-photo img { width:100%; height:100%; max-height:none; aspect-ratio:auto; object-fit:contain; }
 .viewer-expand { position:absolute; bottom:14px; right:14px; background:#faf8f3ed; padding:10px 14px; font-size:.75rem; }
 .case-viewer-copy { padding:30px; background:#ebe7dc; }
 .case-viewer-meta { display:flex; justify-content:space-between; color:#6a6255; font-size:.72rem; }

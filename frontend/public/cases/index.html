@@ -103,6 +103,12 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
 .service-item{display:grid;padding:24px 0;grid-template-columns:36px 1fr;gap:20px;border-bottom:1px solid #b7c1b0}
 .service-item>span{color:#7b8d72;font:italic 1.2rem Georgia}.service-item h3{margin-bottom:8px;font-size:1.05rem;font-weight:550}
 .service-item p{color:#64705e;font-size:.875rem;line-height:1.8}
+.design-preview-section{padding-block:88px}
+.design-preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.design-preview-grid button{width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:0}
+.design-preview-grid img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover}
+.design-preview-grid span{display:block;padding-top:10px;font-size:.85rem;color:var(--soft)}
+@media(max-width:700px){.design-preview-section{padding-block:56px}.design-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
 .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .process-step{padding-top:23px;border-top:1px solid #a4b29b}.process-step>span{color:#85977c;font:1.9rem Georgia}
 .process-step h3{margin:15px 0 10px;font-size:1rem;font-weight:550}.process-step p{color:var(--soft);font-size:.875rem;line-height:1.8}
@@ -211,8 +217,8 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
           <strong>등록 업체</strong>
         </span>
       </div>
-      <h1>생활의 결을 읽고,<br />공간의 답을 만듭니다.</h1>
-      <p>매일 머무는 집이 오래 편안하도록.<br />보이는 마감부터 보이지 않는 기본까지 함께 살핍니다.</p>
+      <h1>주방 동선부터 현관 수납까지,<br />집에 필요한 공사를 정리합니다.</h1>
+      <p>전체 리모델링부터 설비·방수·부분 시공까지.<br />공간의 상태와 생활 방식에 맞춰 공정부터 마감까지 진행합니다.</p>
       <a class="line-link light" href="#projects">시공 사례 둘러보기 <span>↘</span></a>
     </div>
     <div class="hero-bottom">
@@ -233,9 +239,9 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
       <div class="section-heading case-detail-intro">
         <div>
           <p class="eyebrow">Completed space · 01</p>
-          <h2>완성된 공간을<br />먼저 살펴보세요.</h2>
+          <h2>사진으로 먼저 보고,<br />내 집 공사를 가늠해보세요.</h2>
         </div>
-        <p>큰 사진과 함께 공간별 시공 범위, 상담 시 확인할 부분, 자재 안내를 한 화면에서 확인할 수 있습니다.</p>
+        <p>공간별 사진과 시공 범위를 보며, 우리 집에 필요한 공정과 마감 방향을 먼저 비교해보세요.</p>
       </div>
       <div class="case-photo-guide">
         <span>다른 공간 사진</span>
@@ -251,9 +257,9 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
       <div class="section-heading">
         <div>
           <p class="eyebrow">Completed projects</p>
-          <h2 id="case-index-title">실제로 완성한<br />공간을 모아봤습니다.</h2>
+          <h2 id="case-index-title">우리 집과 비슷한 현장을<br />먼저 찾아보세요.</h2>
         </div>
-        <p>조은 디자인이 직접 시공하고 촬영한 공간입니다. 사례를 선택하면 위에서 사진과 공간 정보를 자세히 볼 수 있습니다.</p>
+        <p>아파트명과 공간, 시공 범위를 기준으로 직접 시공한 사례를 모았습니다. 사진을 눌러 공정과 마감을 확인해보세요.</p>
       </div>
       <div class="case-tabs" id="caseTabs" role="tablist" aria-label="완성 시공 사례 선택"></div>
     </section>
@@ -273,10 +279,18 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
     </a>
     <div class="concept-entry-copy">
       <p class="eyebrow">Concept &amp; materials</p>
-      <h2 id="concept-entry-title">우리 집에 어울리는<br />분위기와 자재를 찾아보세요.</h2>
-      <p>주방, 거실, 현관, 욕실의 컨셉 사진에서 번호를 눌러 자재와 조합을 살펴보세요.</p>
+      <h2 id="concept-entry-title">막연한 취향을<br />자재와 함께 정리해보세요.</h2>
+      <p>거실·주방·현관·욕실의 벽지, 바닥, 수납장 조합을 보고 상담 때 원하는 방향을 쉽게 고를 수 있습니다.</p>
       <a class="line-link" href="concept-materials.html">컨셉 사진 · 자재 둘러보기 <span>↗</span></a>
     </div>
+  </section>
+
+  <section class="page-wrap design-preview-section" id="design-3d" aria-labelledby="design-3d-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">3D design proposal · 01</p><h2 id="design-3d-title">공사 전, 3D 시안으로<br />우리 공간을 함께 살펴봅니다.</h2></div>
+      <p>말로 설명하기 어려운 공간 구성과 조명, 수납, 마감의 방향을 3D 시안으로 함께 확인합니다. 상담 과정에서 고객님의 의견을 나누고 공사 범위와 선택 사항을 구체적으로 조율합니다. 아래 이미지는 실제 시공 사진이 아닌 설계 시안입니다.</p>
+    </div>
+    <div class="design-preview-grid" id="designPreviewGrid"></div>
   </section>
 
   <section class="onsite-section" id="onsite">
@@ -284,7 +298,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
       <div class="section-heading">
         <div>
           <p class="eyebrow">Behind the finish</p>
-          <h2>마감 뒤에 남는 것은<br />기본을 지킨 공정입니다.</h2>
+          <h2>완성 사진만으로는 보이지 않는<br />공정도 함께 남깁니다.</h2>
         </div>
       </div>
       <div class="onsite-grid" id="onsiteGrid"></div>
@@ -295,7 +309,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
     <div class="page-wrap studio-grid">
       <div>
         <p class="eyebrow">Our approach</p>
-        <h2>보기 좋은 공간을 넘어,<br />살기 좋은 공간을 생각합니다.</h2>
+        <h2>공사 범위부터 먼저 맞추고,<br />필요한 부분을 제대로 시공합니다.</h2>
       </div>
       <div class="service-list">
         <article class="service-item"><span>01</span><h3>인테리어 디자인</h3></article>
@@ -307,7 +321,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
 
   <section class="page-wrap process-section" id="process">
     <div class="section-heading">
-      <div><p class="eyebrow">From first hello to home</p><h2>시작부터 마무리까지.</h2></div>
+      <div><p class="eyebrow">From first hello to home</p><h2>상담부터 완료 점검까지,<br />순서와 범위를 분명하게 안내합니다.</h2></div>
     </div>
     <div class="process-grid">
       <article class="process-step"><span>01</span><h3>상담과 현장 확인</h3></article>
@@ -321,8 +335,8 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
     <div class="page-wrap contact-grid">
       <div>
         <p class="eyebrow">Let&rsquo;s talk about your space</p>
-        <h2>어떤 공간에서<br />살고 싶으세요?</h2>
-        <p>아파트명, 평형, 희망 시기를 알려주시면<br />상담을 시작하기가 한결 수월해요.</p>
+        <h2>우리 집, 어디까지<br />바꾸고 싶으세요?</h2>
+        <p>아파트명, 평형, 바꾸고 싶은 공간과 공사 희망 시기를 알려주세요.<br />필요한 공사 범위부터 함께 정리합니다.</p>
       </div>
       <div>
         <a class="phone" href="tel:01032008272">010 3200 8272 <span>↗</span></a>
@@ -343,7 +357,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
   <span>© 2026 JOEUN DESIGN STUDIO</span>
   <span>조은 디자인 · 경기 안산시 단원구 새뿔길 28-1</span>
 </footer>
-<p class="preview-note">사례 사진은 조은 디자인이 시공한 현장에서 직접 촬영한 것입니다.</p>
+<p class="preview-note">시공 사례 사진은 조은 디자인이 시공한 현장에서 촬영했으며, 3D 시안은 별도로 표시합니다.</p>
 <a class="floating-estimate" href="joeun-design-estimate.html">온라인 견적<br />서비스 준비 중 <span>↗</span></a>
 
 <div class="photo-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="photo-title" hidden>
@@ -399,8 +413,20 @@ function mediaCountLabel(items) {
 
 const CASES = [
   {
+    id: "case09", tab: "사례 09", no: "09",
+    name: "새솔동 단독주택 전체 인테리어", meta: "주거공간 · 전체 인테리어",
+    photos: [
+      ["saesol-detached/01-living-wide.jpg", "화이트 톤으로 정돈한 거실", "거실"],
+      ["saesol-detached/02-room-storage.jpg", "창가를 살린 방과 수납 벽면", "방·수납"],
+      ["saesol-detached/03-stair.jpg", "블랙 난간으로 선을 잡은 계단", "계단"],
+      ["saesol-detached/04-living-window.jpg", "세로 결 벽면을 더한 거실", "거실"],
+      ["saesol-detached/05-kitchen.jpg", "수납을 정리한 ㄱ자 주방", "주방"],
+      ["saesol-detached/06-room-window.jpg", "간접 조명과 창을 담은 방", "방"]
+    ]
+  },
+  {
     id: "case01", tab: "사례 01", no: "01",
-    name: "아파트 전체 리모델링", meta: "주거공간 · 전체 공정",
+    name: "안산 아이파크 · 110㎡ / 전용 84㎡", meta: "주거공간 · 전체 리모델링",
     photos: [
       ["case01-01-kitchen.jpg", "하나로 이어지는 주방과 다이닝", "주방"],
       ["case01-02-living.jpg", "창을 따라 넓게 열린 거실", "거실"],
@@ -412,7 +438,7 @@ const CASES = [
   },
   {
     id: "case02", tab: "사례 02", no: "02",
-    name: "아파트 전체 리모델링", meta: "주거공간 · 전체 공정",
+    name: "대야미 아이파크", meta: "주거공간 · 전체 리모델링",
     photos: [
       ["case02-01-living.jpg", "거실과 주방의 연결", "주방"],
       ["case02-02-living2.jpg", "채광을 살린 거실 창", "거실"],
@@ -428,7 +454,7 @@ const CASES = [
   },
   {
     id: "case03", tab: "사례 03", no: "03",
-    name: "아파트 전체 리모델링", meta: "주거공간 · 전체 공정",
+    name: "안산 삼익아파트 1차", meta: "주거공간 · 전체 리모델링",
     photos: [
       ["case03-01-living.jpg", "긴 조명으로 중심을 잡은 거실", "거실"],
       ["case03-06-living2.jpg", "유리 파티션으로 나눈 공간", "거실"],
@@ -439,7 +465,7 @@ const CASES = [
   },
   {
     id: "case04", tab: "사례 04", no: "04",
-    name: "아파트 전체 리모델링", meta: "주거공간 · 전체 공정",
+    name: "안산 휴먼빌 1단지 · 일자형 주방", meta: "주거공간 · 전체 리모델링",
     photos: [
       ["case04-01-kitchen.jpg", "거실까지 트인 일자형 주방", "주방"],
       ["case04-02-living.jpg", "전면 창을 살린 거실", "거실"],
@@ -450,7 +476,7 @@ const CASES = [
   },
   {
     id: "case05", tab: "사례 05", no: "05",
-    name: "목공 · 마감 시공", meta: "주거공간 · 부분 공정",
+    name: "안산 휴먼빌 1단지 · 목공·수납 마감", meta: "주거공간 · 부분 시공",
     photos: [
       ["case05-01-living.jpg", "거실에서 주방으로 이어지는 시야", "거실"],
       ["case05-06-builtin.jpg", "벽면을 채운 붙박이 수납", "수납"],
@@ -460,7 +486,7 @@ const CASES = [
   },
   {
     id: "case06", tab: "사례 06", no: "06",
-    name: "아파트 전체 리모델링", meta: "주거공간 · 전체 공정",
+    name: "안산 휴먼빌 1단지 · 확장 거실", meta: "주거공간 · 전체 리모델링",
     photos: [
       ["case06-01-living.jpg", "확장해 넓힌 거실 창", "거실"],
       ["case06-02-living2.jpg", "천장까지 정리한 거실", "거실"],
@@ -472,7 +498,7 @@ const CASES = [
   },
   {
     id: "case08", tab: "사례 08", no: "08",
-    name: "아파트 전체 리모델링", meta: "주거공간 · 전체 공정",
+    name: "안산 신길동 휴먼시아 3차", meta: "주거공간 · 전체 리모델링",
     photos: [
       ["case08-reference/01-living-kitchen-wide.webp", "주방과 거실이 이어지는 전체 전경", "거실·주방"],
       ["case08-reference/02-kitchen-flow.webp", "주방에서 거실까지 이어지는 동선", "주방"],
@@ -486,7 +512,7 @@ const CASES = [
   }
 ];
 
-const CASE_DISPLAY_ORDER = ["case01", "case08", "case02", "case03", "case04", "case05", "case06"];
+const CASE_DISPLAY_ORDER = ["case09", "case03", "case01", "case08", "case02", "case04", "case05", "case06"];
 CASES.sort((a, b) => CASE_DISPLAY_ORDER.indexOf(a.id) - CASE_DISPLAY_ORDER.indexOf(b.id));
 CASES.forEach((item, index) => {
   const displayNo = String(index + 1).padStart(2, "0");
@@ -860,6 +886,29 @@ const modalIndex = document.getElementById("modalIndex");
 let mIdx = null;
 let activeAlbum = null;
 let returnFocus = null;
+
+const designPreviewAlbum = {
+  title: '3D 시안 작업 · 01',
+  photos: [
+    ['design-3d-01/living-01.jpg', '거실 조명과 실링팬 시안', '3D 시안'],
+    ['design-3d-01/living-02.jpg', '거실과 우드 수납 시안', '3D 시안'],
+    ['design-3d-01/living-03.jpg', '창을 향한 거실 전경 시안', '3D 시안'],
+    ['design-3d-01/kitchen-01.jpg', '주방과 아일랜드 전경 시안', '3D 시안'],
+    ['design-3d-01/kitchen-02.jpg', '주방 수납과 조명 시안', '3D 시안'],
+    ['design-3d-01/kitchen-03.jpg', '아일랜드와 우드 수납 주방 시안', '3D 시안'],
+    ['design-3d-01/bath-01.jpg', '원형 거울과 세면 공간 시안', '3D 시안'],
+    ['design-3d-01/bath-02.jpg', '샤워 공간과 욕실 수납 시안', '3D 시안'],
+    ['design-3d-01/bath-03.jpg', '욕조와 세면 공간 시안', '3D 시안'],
+    ['design-3d-01/living-alternative.jpg', '가구를 배치한 거실 시안', '3D 시안']
+  ]
+};
+document.getElementById('designPreviewGrid').innerHTML = designPreviewAlbum.photos.map((photo, i) =>
+  '<button type="button" data-design-photo="' + i + '" aria-label="' + escapeHtml(photo[1]) + ' 확대"><img src="' + A + photo[0] + '" alt="' + escapeHtml(photo[1]) + '" loading="lazy"></button>'
+).join('');
+document.querySelectorAll('[data-design-photo]').forEach(button => button.addEventListener('click', () => {
+  activeAlbum = designPreviewAlbum;
+  showModal(Number(button.dataset.designPhoto));
+}));
 
 function renderModal() {
   const c = activeAlbum || CASES[current];
