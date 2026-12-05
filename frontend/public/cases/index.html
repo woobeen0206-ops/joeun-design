@@ -180,7 +180,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
 .face-profile{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="stylesheet" href="redesign.css?v=20261204-5" />
-<link rel="stylesheet" href="case-editorial.css?v=20261205-7" />
+<link rel="stylesheet" href="case-editorial.css?v=20261205-9" />
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -225,7 +225,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
     <div class="hero-bottom">
       <p id="heroCaption">사례 01 · 주방</p>
       <div class="hero-controls">
-          <span class="hero-swipe-hint">← 좌우로 넘겨보세요 · 자동 전환</span>
+          <span class="hero-swipe-hint">← 좌우로 넘겨보세요</span>
           <div class="hero-dots" id="heroDots" aria-label="대표 사진 선택"></div>
         <button type="button" id="heroPrev" aria-label="이전 대표 사진">←</button>
         <span id="heroCount">01 / 04</span>
@@ -325,13 +325,14 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
 
   <section class="page-wrap process-section" id="process">
     <div class="section-heading">
-      <div><p class="eyebrow">From first hello to home</p><h2>상담부터 완료 점검까지,<br />순서와 범위를 분명하게 안내합니다.</h2></div>
+      <div><p class="eyebrow">From first hello to home</p><h2>상담부터 마감 점검까지,<br />순서와 범위를 분명하게 안내합니다.</h2></div>
     </div>
     <div class="process-grid">
       <article class="process-step"><span>01</span><h3>상담과 현장 확인</h3></article>
       <article class="process-step"><span>02</span><h3>디자인과 견적</h3></article>
-      <article class="process-step"><span>03</span><h3>철거와 시공</h3></article>
-      <article class="process-step"><span>04</span><h3>완료 점검과 사후관리</h3></article>
+      <article class="process-step"><span>03</span><h3>3D 시안 작업</h3></article>
+      <article class="process-step"><span>04</span><h3>철거와 시공</h3></article>
+      <article class="process-step"><span>05</span><h3>마감 점검과 사후관리</h3></article>
     </div>
   </section>
 
@@ -1144,10 +1145,38 @@ function renderModal() {
   modalTitle.textContent = p.title;
   modalIndex.textContent = String(mIdx + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
 }
+let modalTransitionId = 0;
 function showModal(i) { returnFocus = document.activeElement; mIdx = i; modal.hidden = false; document.body.style.overflow = "hidden"; renderModal(); document.getElementById("modalClose").focus(); }
 function openModal(i) { activeAlbum = null; showModal(i); }
-function closeModal() { modalVideo.pause(); modalVideo.removeAttribute('src'); modalVideo.load(); mIdx = null; modal.hidden = true; document.body.style.overflow = ""; returnFocus?.focus(); }
-function step(d) { const n = activeAlbum ? activeAlbum.photos.length : activeProjectPhotos.length; mIdx = (mIdx + d + n) % n; renderModal(); }
+function closeModal() { ++modalTransitionId; modalMedia.querySelector(".modal-outgoing")?.remove(); modalVideo.pause(); modalVideo.removeAttribute('src'); modalVideo.load(); mIdx = null; modal.hidden = true; document.body.style.overflow = ""; returnFocus?.focus(); }
+function step(d) {
+  if (mIdx === null) return;
+  const photos = activeAlbum ? activeAlbum.photos : activeProjectPhotos;
+  const nextIndex = (mIdx + d + photos.length) % photos.length;
+  const animate = normalizeMedia(photos[mIdx]).type === "image" &&
+    normalizeMedia(photos[nextIndex]).type === "image" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  modalMedia.querySelector(".modal-outgoing")?.remove();
+  const outgoing = animate ? modalImg.cloneNode(false) : null;
+  if (outgoing) {
+    outgoing.removeAttribute("id");
+    outgoing.alt = "";
+    outgoing.className = "modal-outgoing";
+    outgoing.setAttribute("aria-hidden", "true");
+  }
+  const transitionId = ++modalTransitionId;
+  mIdx = nextIndex;
+  renderModal();
+  if (!outgoing) return;
+  modalMedia.appendChild(outgoing);
+  const ready = modalImg.decode ? modalImg.decode().catch(() => {}) : Promise.resolve();
+  ready.then(() => {
+    if (transitionId !== modalTransitionId || !outgoing.isConnected) return;
+    const motion = {duration: 340, easing: "cubic-bezier(.22,.61,.36,1)"};
+    modalImg.animate([{opacity: .82, transform: `translateX(${d * 10}px)`}, {opacity: 1, transform: "translateX(0)"}], motion);
+    outgoing.animate([{opacity: 1, transform: "translateX(0)"}, {opacity: 0, transform: `translateX(${-d * 12}px)`}], motion).finished.then(() => outgoing.remove(), () => outgoing.remove());
+  });
+}
 
 document.getElementById("modalClose").onclick = closeModal;
 document.getElementById("modalPrev").onclick = () => step(-1);
