@@ -180,7 +180,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
 .face-profile{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="stylesheet" href="redesign.css?v=20261204-5" />
-<link rel="stylesheet" href="case-editorial.css?v=20261205-5" />
+<link rel="stylesheet" href="case-editorial.css?v=20261205-7" />
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -602,8 +602,10 @@ function bindHorizontalSwipe(target, onNext, onPrev) {
   let startX = 0;
   let startY = 0;
   let startTime = 0;
+  let swiped = false;
   target.addEventListener("pointerdown", event => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    swiped = false;
     startX = event.clientX;
     startY = event.clientY;
     startTime = Date.now();
@@ -613,9 +615,16 @@ function bindHorizontalSwipe(target, onNext, onPrev) {
     const dx = event.clientX - startX;
     const dy = event.clientY - startY;
     if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.15 && Date.now() - startTime < 900) {
+      swiped = true;
       (dx < 0 ? onNext : onPrev)();
     }
   });
+  target.addEventListener("click", event => {
+    if (!swiped) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    swiped = false;
+  }, true);
 }
 bindHorizontalSwipe(document.querySelector(".main-hero"),
   () => setHero(heroIdx + 1),
@@ -739,10 +748,7 @@ function renderCasePhoto(index) {
     button.setAttribute("aria-pressed", String(i === index)));
   viewer.innerHTML =
     '<figure class="case-viewer-photo"><button type="button" class="photo-button" id="casePhotoExpand" aria-label="' + escapeHtml(p.title) + ' 원본 확대">' +
-    mediaPreview(p, p.title, false) + '<span class="viewer-expand">' + (p.type === "video" ? "영상 재생" : "원본 확대") + ' ↗</span></button>' +
-    '<div class="case-viewer-controls"><button type="button" id="casePhotoPrev" aria-label="이전 공간 사진">←</button>' +
-    '<span>' + String(index + 1).padStart(2, "0") + ' / ' + String(activeProjectPhotos.length).padStart(2, "0") + '</span>' +
-    '<button type="button" id="casePhotoNext" aria-label="다음 공간 사진">→</button></div></figure>' +
+    mediaPreview(p, p.title, false) + '<span class="viewer-expand">' + (p.type === "video" ? "영상 재생" : "원본 확대") + ' ↗</span></button></figure>' +
     '<aside class="case-viewer-copy" aria-live="polite"><div class="case-viewer-meta"><span>' + escapeHtml(c.tab) + '</span><span>' +
     String(index + 1).padStart(2, "0") + ' / ' + String(activeProjectPhotos.length).padStart(2, "0") + '</span></div>' +
     '<p class="case-viewer-category">' + escapeHtml(p.category) + '</p><h4>' + escapeHtml(p.title) + '</h4>' +
@@ -750,18 +756,38 @@ function renderCasePhoto(index) {
     '<div><dt>상담 시 함께 볼 부분</dt><dd>' + escapeHtml(spaceAdvice[category] || "공간의 동선과 마감 색상, 조명과 수납 구성을 함께 확인합니다.") + '</dd></div>' +
     '<div><dt>자재 정보</dt><dd>제품명·품번은 현장 자재 기록 확인 후 안내합니다.</dd></div></dl></aside>';
   document.getElementById("casePhotoExpand").onclick = () => openModal(index);
-  document.getElementById("casePhotoPrev").onclick = () => {
-    renderCasePhoto((index - 1 + activeProjectPhotos.length) % activeProjectPhotos.length);
-    document.getElementById("casePhotoPrev").focus({preventScroll: true});
-  };
-  document.getElementById("casePhotoNext").onclick = () => {
-    renderCasePhoto((index + 1) % activeProjectPhotos.length);
-    document.getElementById("casePhotoNext").focus({preventScroll: true});
-  };
   bindHorizontalSwipe(document.getElementById("casePhotoExpand"),
-    () => renderCasePhoto((index + 1) % activeProjectPhotos.length),
-    () => renderCasePhoto((index - 1 + activeProjectPhotos.length) % activeProjectPhotos.length));
+    () => changeCasePhoto((index + 1) % activeProjectPhotos.length, 1),
+    () => changeCasePhoto((index - 1 + activeProjectPhotos.length) % activeProjectPhotos.length, -1));
   galleryStatusEl.textContent = p.category + " · " + p.title;
+}
+
+let photoTransitionId = 0;
+function changeCasePhoto(index, direction) {
+  const viewer = document.getElementById("caseViewer");
+  const previous = viewer.querySelector(".case-viewer-photo .photo-button");
+  if (!previous || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    renderCasePhoto(index);
+    return;
+  }
+  const outgoing = previous.cloneNode(true);
+  outgoing.removeAttribute("id");
+  outgoing.setAttribute("aria-hidden", "true");
+  outgoing.tabIndex = -1;
+  outgoing.classList.add("case-viewer-outgoing");
+  const transitionId = ++photoTransitionId;
+  renderCasePhoto(index);
+  const figure = viewer.querySelector(".case-viewer-photo");
+  const incoming = figure.querySelector(".photo-button");
+  figure.appendChild(outgoing);
+  const image = incoming.querySelector("img");
+  const ready = image?.decode ? image.decode().catch(() => {}) : Promise.resolve();
+  ready.then(() => {
+    if (transitionId !== photoTransitionId || !outgoing.isConnected) return;
+    const motion = {duration: 340, easing: "cubic-bezier(.22,.61,.36,1)"};
+    incoming.animate([{opacity: .82, transform: `translateX(${direction * 10}px)`}, {opacity: 1, transform: "translateX(0)"}], motion);
+    outgoing.animate([{opacity: 1, transform: "translateX(0)"}, {opacity: 0, transform: `translateX(${-direction * 12}px)`}], motion).finished.then(() => outgoing.remove(), () => outgoing.remove());
+  });
 }
 
 const cardPhotoIndexes = new Map(CASES.map((_, i) => [i, 0]));

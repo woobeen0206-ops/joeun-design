@@ -48,10 +48,7 @@
 .case-viewer-copy dl>div { padding:16px 0; border-top:1px solid #c7c2b5; }
 .case-viewer-copy dt { color:#726551; font-size:.7rem; margin-bottom:6px; }
 .case-viewer-copy dd { margin:0; font-size:.83rem; line-height:1.8; word-break:keep-all; }
-.case-viewer-controls { position:absolute; right:14px; bottom:14px; display:flex; align-items:center; gap:8px; margin:0; padding:5px; background:#25372fe8; color:#fff; }
-.case-viewer-controls span { min-width:52px; text-align:center; font-size:.72rem; }
-.case-viewer-controls button { width:44px; min-height:44px; padding:0; border:1px solid #ffffff80; background:transparent; color:#fff; font-size:1rem; }
-.case-viewer-controls button:hover { background:#25372f; color:#fff; }
+.case-viewer-photo .case-viewer-outgoing { z-index:2; pointer-events:none; }
 .case-index { margin-top:clamp(92px,12vw,170px); padding-top:clamp(74px,9vw,128px); border-top:1px solid var(--line); }
 .case-index .section-heading { max-width:780px; }
 .design-preview-section .section-heading > p { margin-top:32px; }
@@ -119,9 +116,10 @@
   .card-carousel-meta { width:100%; }
   .case-photo-guide { display:block; margin-top:34px; }
   .case-photo-guide p { margin-top:6px; }
-  .project-filters { flex-wrap:nowrap; gap:18px; margin-right:calc(var(--pad) * -1); padding-right:var(--pad); overflow-x:auto; scrollbar-width:none; }
-  .project-filters::-webkit-scrollbar { display:none; }
-  .project-filters button { flex:0 0 auto; }
+  .project-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-right:0; padding-right:0; overflow:visible; }
+  .project-filters button { display:flex; justify-content:center; align-items:center; min-width:0; min-height:44px; padding:10px 2px; }
+  .project-filters button b { display:none; }
+  .project-filters button span { font-size:.8rem; white-space:nowrap; }
   #caseGallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px; }
   .case-viewer-copy { padding:24px; }
   .case-viewer-category { margin-top:24px; }
