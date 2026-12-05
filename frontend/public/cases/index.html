@@ -180,7 +180,7 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
 .face-profile{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <link rel="stylesheet" href="redesign.css?v=20261204-5" />
-<link rel="stylesheet" href="case-editorial.css?v=20261204-5" />
+<link rel="stylesheet" href="case-editorial.css?v=20261205-5" />
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -235,8 +235,23 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
   </section>
 
   <section class="page-wrap work-section" id="projects">
+    <section class="case-index" aria-labelledby="case-index-title">
+      <div class="section-heading"><div><p class="eyebrow">Completed projects</p><h2 id="case-index-title">시공 사례를<br />살펴보세요.</h2></div><p>사례를 선택하면 아래에서 공간별 사진을 크게 볼 수 있습니다.</p></div>
+      <div class="project-filters" id="projectFilters" aria-label="프로젝트 분류">
+        <button type="button" data-project-filter="ALL" aria-pressed="true"><b>ALL</b><span>전체 프로젝트</span></button>
+        <button type="button" data-project-filter="RESIDENTIAL" aria-pressed="false"><b>RESIDENTIAL</b><span>주거공간</span></button>
+        <button type="button" data-project-filter="COMMERCIAL" aria-pressed="false"><b>COMMERCIAL</b><span>상업공간</span></button>
+      </div>
+      <div class="case-list-navigation"><span>좌우로 넘겨 사례 보기</span><div><button type="button" id="caseListPrev" aria-label="이전 사례 목록">←</button><button type="button" id="caseListNext" aria-label="다음 사례 목록">→</button></div></div>
+      <div class="case-tabs" id="caseTabs" role="tablist" aria-label="완성 시공 사례 선택"></div>
+    </section>
     <div class="selected-project" id="selectedProject">
       <div id="caseHeading" class="project-heading"></div>
+      <nav class="project-switcher" aria-label="다른 시공 사례 보기">
+        <button type="button" id="projectPrev">← 이전 사례</button>
+        <span id="projectPosition" aria-live="polite"></span>
+        <button type="button" id="projectNext">다음 사례 →</button>
+      </nav>
       <div id="caseViewer" class="case-viewer" aria-label="선택한 공간 상세"></div>
 
       <div class="section-heading case-detail-intro">
@@ -256,21 +271,6 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
       <div id="caseCompare"></div>
     </div>
 
-    <section class="case-index" aria-labelledby="case-index-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Completed projects</p>
-          <h2 id="case-index-title">우리 집과 비슷한 현장을<br />먼저 찾아보세요.</h2>
-        </div>
-        <p>아파트명과 공간, 시공 범위를 기준으로 직접 시공한 사례를 모았습니다. 사진을 눌러 공정과 마감을 확인해보세요.</p>
-      </div>
-      <div class="project-filters" id="projectFilters" aria-label="프로젝트 분류">
-        <button type="button" data-project-filter="ALL" aria-pressed="true"><b>ALL</b><span>전체 프로젝트</span></button>
-        <button type="button" data-project-filter="RESIDENTIAL" aria-pressed="false"><b>RESIDENTIAL</b><span>주거공간</span></button>
-        <button type="button" data-project-filter="COMMERCIAL" aria-pressed="false"><b>COMMERCIAL</b><span>상업공간</span></button>
-      </div>
-      <div class="case-tabs" id="caseTabs" role="tablist" aria-label="완성 시공 사례 선택"></div>
-    </section>
   </section>
 
   <nav class="shortcut-bar" aria-label="빠른 메뉴">
@@ -280,25 +280,21 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
     <a href="joeun-design-estimate.html"><span class="shortcut-icon">↗</span><span>온라인 견적 서비스 준비 중</span></a>
   </nav>
 
-  <section class="page-wrap concept-entry" aria-labelledby="concept-entry-title">
-    <a class="concept-entry-image" href="concept-materials.html" aria-label="컨셉 사진과 자재 가이드 보기">
-      <img src="projects-assets/concepts/concept-living-lx-pr056-01.webp" width="1536" height="1024" loading="lazy" alt="밝은 린넨 질감 벽지와 오크 수납장을 조합한 거실 컨셉 이미지" />
-      <span>컨셉 이미지</span>
-    </a>
-    <div class="concept-entry-copy">
-      <p class="eyebrow">Concept &amp; materials</p>
-      <h2 id="concept-entry-title">막연한 취향을<br />자재와 함께 구체화합니다.</h2>
-      <p>거실·주방·현관·욕실의 벽지, 바닥, 수납장 조합을 보고 상담 때 원하는 방향을 쉽게 고를 수 있습니다.</p>
-      <a class="line-link" href="concept-materials.html">컨셉 사진 · 자재 둘러보기 <span>↗</span></a>
+  <section class="page-wrap design-ideas" id="design-3d" aria-labelledby="design-ideas-title">
+    <div class="section-heading"><div><p class="eyebrow">Design ideas</p><h2 id="design-ideas-title">우리 공간의 가능성을<br />미리 그려봅니다.</h2></div></div>
+    <div class="design-ideas-cards">
+      <a class="design-idea-card" href="concept-materials.html">
+        <div class="design-idea-image"><img src="projects-assets/concepts/concept-living-lx-pr056-01.webp" width="1536" height="1024" loading="lazy" alt="밝은 벽과 우드 수납장을 조합한 거실 컨셉 이미지" /><span>컨셉 이미지</span></div>
+        <div class="design-idea-copy"><div><p>01 · CONCEPT &amp; MATERIALS</p><h3>컨셉 · 자재</h3><span>분위기와 마감재 조합을 살펴보세요.</span></div><b aria-hidden="true">↗</b></div>
+      </a>
+      <details class="design-idea-details">
+        <summary class="design-idea-card">
+          <div class="design-idea-image"><img src="projects-assets/design-3d-01/living-01.jpg" loading="lazy" alt="거실 조명과 실링팬을 표현한 3D 시안" /><span>3D 설계 시안</span></div>
+          <div class="design-idea-copy"><div><p>02 · 3D DESIGN</p><h3>3D 설계 시안</h3><span>공간 구성과 조명을 미리 살펴보세요.</span></div><b aria-hidden="true">＋</b></div>
+        </summary>
+        <div class="design-preview-grid" id="designPreviewGrid"></div>
+      </details>
     </div>
-  </section>
-
-  <section class="page-wrap design-preview-section" id="design-3d" aria-labelledby="design-3d-title">
-    <div class="section-heading">
-      <div><p class="eyebrow">3D design proposal · 01</p><h2 id="design-3d-title">공사 전, 3D 시안으로<br />우리 공간을 함께 살펴봅니다.</h2></div>
-      <p>말로 설명하기 어려운 공간 구성과 조명, 수납, 마감의 방향을 3D 설계 시안으로 함께 확인합니다. 상담 과정에서 의견을 나누며 공사 범위와 선택 사항을 구체적으로 조율합니다. 아래 이미지는 실제 시공 사진이 아닌 설계 시안입니다.</p>
-    </div>
-    <div class="design-preview-grid" id="designPreviewGrid"></div>
   </section>
 
   <section class="onsite-section" id="onsite">
@@ -655,6 +651,8 @@ document.addEventListener("click", event => {
 
 /* ---------- cases ---------- */
 const tabs = document.getElementById("caseTabs");
+document.getElementById("caseListPrev").onclick = () => tabs.scrollBy({left: -tabs.clientWidth * .8, behavior: "smooth"});
+document.getElementById("caseListNext").onclick = () => tabs.scrollBy({left: tabs.clientWidth * .8, behavior: "smooth"});
 const projectFiltersEl = document.getElementById("projectFilters");
 const headingEl = document.getElementById("caseHeading");
 const filtersEl = document.getElementById("spaceFilters");
@@ -741,15 +739,16 @@ function renderCasePhoto(index) {
     button.setAttribute("aria-pressed", String(i === index)));
   viewer.innerHTML =
     '<figure class="case-viewer-photo"><button type="button" class="photo-button" id="casePhotoExpand" aria-label="' + escapeHtml(p.title) + ' 원본 확대">' +
-    mediaPreview(p, p.title, false) + '<span class="viewer-expand">' + (p.type === "video" ? "영상 재생" : "원본 확대") + ' ↗</span></button></figure>' +
+    mediaPreview(p, p.title, false) + '<span class="viewer-expand">' + (p.type === "video" ? "영상 재생" : "원본 확대") + ' ↗</span></button>' +
+    '<div class="case-viewer-controls"><button type="button" id="casePhotoPrev" aria-label="이전 공간 사진">←</button>' +
+    '<span>' + String(index + 1).padStart(2, "0") + ' / ' + String(activeProjectPhotos.length).padStart(2, "0") + '</span>' +
+    '<button type="button" id="casePhotoNext" aria-label="다음 공간 사진">→</button></div></figure>' +
     '<aside class="case-viewer-copy" aria-live="polite"><div class="case-viewer-meta"><span>' + escapeHtml(c.tab) + '</span><span>' +
     String(index + 1).padStart(2, "0") + ' / ' + String(activeProjectPhotos.length).padStart(2, "0") + '</span></div>' +
     '<p class="case-viewer-category">' + escapeHtml(p.category) + '</p><h4>' + escapeHtml(p.title) + '</h4>' +
     '<dl><div><dt>시공 범위</dt><dd>' + escapeHtml(c.name) + '</dd></div>' +
     '<div><dt>상담 시 함께 볼 부분</dt><dd>' + escapeHtml(spaceAdvice[category] || "공간의 동선과 마감 색상, 조명과 수납 구성을 함께 확인합니다.") + '</dd></div>' +
-    '<div><dt>자재 정보</dt><dd>제품명·품번은 현장 자재 기록 확인 후 안내합니다.</dd></div></dl>' +
-    '<div class="case-viewer-controls"><button type="button" id="casePhotoPrev" aria-label="이전 공간 사진">← 이전</button>' +
-    '<button type="button" id="casePhotoNext" aria-label="다음 공간 사진">다음 →</button></div></aside>';
+    '<div><dt>자재 정보</dt><dd>제품명·품번은 현장 자재 기록 확인 후 안내합니다.</dd></div></dl></aside>';
   document.getElementById("casePhotoExpand").onclick = () => openModal(index);
   document.getElementById("casePhotoPrev").onclick = () => {
     renderCasePhoto((index - 1 + activeProjectPhotos.length) % activeProjectPhotos.length);
@@ -759,7 +758,7 @@ function renderCasePhoto(index) {
     renderCasePhoto((index + 1) % activeProjectPhotos.length);
     document.getElementById("casePhotoNext").focus({preventScroll: true});
   };
-  bindHorizontalSwipe(document.querySelector(".case-viewer-photo"),
+  bindHorizontalSwipe(document.getElementById("casePhotoExpand"),
     () => renderCasePhoto((index + 1) % activeProjectPhotos.length),
     () => renderCasePhoto((index - 1 + activeProjectPhotos.length) % activeProjectPhotos.length));
   galleryStatusEl.textContent = p.category + " · " + p.title;
@@ -777,7 +776,30 @@ function applyProjectFilter(filter) {
     card.hidden = !visible;
     card.setAttribute("aria-hidden", String(!visible));
   });
+  if (tabs.children.length && filter !== "ALL" && CASES[current].category !== filter) {
+    selectCase(CASES.findIndex(c => c.category === filter));
+  } else if (tabs.children.length) {
+    updateProjectNavigation();
+  }
 }
+
+function projectIndexes() {
+  return CASES.map((c, i) => activeProjectFilter === "ALL" || c.category === activeProjectFilter ? i : -1).filter(i => i !== -1);
+}
+function updateProjectNavigation() {
+  const indexes = projectIndexes();
+  const position = indexes.indexOf(current);
+  document.getElementById("projectPosition").textContent = String(position + 1).padStart(2, "0") + " / " + String(indexes.length).padStart(2, "0");
+  document.getElementById("projectPrev").disabled = indexes.length < 2;
+  document.getElementById("projectNext").disabled = indexes.length < 2;
+}
+function stepProject(direction) {
+  const indexes = projectIndexes();
+  const position = indexes.indexOf(current);
+  selectCase(indexes[(position + direction + indexes.length) % indexes.length]);
+}
+document.getElementById("projectPrev").onclick = () => stepProject(-1);
+document.getElementById("projectNext").onclick = () => stepProject(1);
 
 projectFiltersEl.querySelectorAll("button").forEach(button => {
   button.addEventListener("click", () => applyProjectFilter(button.dataset.projectFilter));
@@ -855,6 +877,7 @@ applyProjectFilter(activeProjectFilter);
 
 function selectCase(i) {
   current = i;
+  updateProjectNavigation();
   const c = CASES[i];
   const cover = normalizeMedia(c.photos[0]);
   activeCategory = "전체";
@@ -897,7 +920,7 @@ function selectCase(i) {
     compareEl.innerHTML = "";
   }
 }
-selectCase(0);
+selectCase(CASES.findIndex(c => c.id === "case01"));
 
 /* ---------- onsite ---------- */
 const processAlbums = ONSITE.map(([file, title, body]) => ({
