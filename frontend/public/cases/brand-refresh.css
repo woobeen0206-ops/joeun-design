@@ -22,8 +22,8 @@ body::selection { background: var(--ink); color: var(--paper); }
 }
 .site-header .brand-logo { filter: none; }
 .site-header .brand-logo {
-  width: clamp(180px, 17vw, 220px);
-  max-height: 64px;
+  width: clamp(210px, 20vw, 260px);
+  max-height: 76px;
   object-fit: contain;
   object-position: left center;
 }
@@ -162,7 +162,7 @@ body::selection { background: var(--ink); color: var(--paper); }
 
 @media (max-width: 640px) {
   .site-header { height: 70px; }
-  .site-header .brand-logo { width: 176px; max-height: 56px; }
+  .site-header .brand-logo { width: 210px; max-height: 66px; }
   .main-hero > img { height: clamp(300px, 82vw, 390px); }
   .hero-bottom { gap: 8px; }
   .hero-bottom > p { font-size: .65rem; }
