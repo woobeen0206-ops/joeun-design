@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="56mm" viewBox="0 0 960 560" role="img" aria-label="기존 명함 구성을 유지한 이스트 디자인 명함 뒷면">
+  <title>이스트 디자인 명함 뒷면 · 기존 시안 구성 유지</title>
+  <rect width="960" height="560" fill="#FCFBF6"/>
+  <image href="../east-design-official-ko-horizontal.png" x="80" y="49" width="390" height="148" preserveAspectRatio="xMinYMid meet"/>
+  <text x="82" y="208" fill="#205642" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="30" font-weight="700">오랜 노하우와 새로운 감각이 만나는 곳</text>
+  <text x="82" y="302" fill="#111111" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="47" font-weight="700" letter-spacing="-2">정우빈</text>
+  <text x="243" y="299" fill="#111111" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="29">팀장</text>
+  <text x="82" y="347" fill="#111111" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="30">대표 010-3371-7644</text>
+  <text x="82" y="384" fill="#111111" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="30">업무 010-3200-8272</text>
+  <text x="82" y="424" fill="#111111" font-family="Arial, sans-serif" font-size="28">woobeen0206@naver.com</text>
+  <text x="82" y="466" fill="#111111" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="27">경기도 안산시 상록구 천문2길 72 1층</text>
+  <rect x="741" y="280" width="130" height="130" fill="#FFFFFF" stroke="#205642" stroke-width="2"/>
+  <text x="806" y="352" fill="#205642" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="2">QR</text>
+  <text x="806" y="448" fill="#205642" text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="24" font-weight="700">시공사례 보기</text>
+</svg>

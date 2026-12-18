@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
+  <title id="title">이스트 디자인 06A 흰색 심볼</title>
+  <desc id="desc">열린 문과 동쪽의 둥근 해를 모두 흰색으로 표현한 투명 배경 심볼</desc>
+  <path d="M14 86V14h72v72H14" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="square"/>
+  <path d="M36 73V28l29 9v36Z" fill="#FFFFFF"/>
+  <circle cx="76" cy="51" r="8" fill="#FFFFFF"/>
+</svg>

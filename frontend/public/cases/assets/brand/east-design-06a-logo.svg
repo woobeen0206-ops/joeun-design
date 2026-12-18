@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" role="img" aria-labelledby="title desc">
+  <title id="title">이스트 디자인 로고</title>
+  <desc id="desc">열린 문과 동쪽의 둥근 해를 담은 이스트 디자인 로고</desc>
+  <g transform="translate(10 8) scale(.74)">
+    <path d="M14 86V14h72v72H14" fill="none" stroke="#1F4B3C" stroke-width="6.5" stroke-linecap="square"/>
+    <path d="M36 73V28l29 9v36Z" fill="#1F4B3C"/>
+    <circle cx="76" cy="51" r="8" fill="#A8BD82"/>
+  </g>
+  <text x="103" y="49" fill="#1F4B3C" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="28" font-weight="700" letter-spacing="-1.8">이스트 디자인</text>
+  <text x="105" y="69" fill="#1F4B3C" font-family="Arial, sans-serif" font-size="10" font-weight="650" letter-spacing="3">EAST DESIGN</text>
+</svg>

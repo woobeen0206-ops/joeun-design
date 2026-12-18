@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96mm" height="56mm" viewBox="0 0 960 560" role="img" aria-label="기존 명함 구성을 유지한 이스트 디자인 명함 앞면">
+  <title>이스트 디자인 명함 앞면 · 기존 시안 구성 유지</title>
+  <rect width="960" height="560" fill="#205642"/>
+  <defs><filter id="logo-white" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter></defs>
+  <image href="../east-design-official-ko-horizontal.png" x="78" y="48" width="390" height="148" preserveAspectRatio="xMinYMid meet" filter="url(#logo-white)"/>
+  <path d="M78 180H882" stroke="#8FAD9D" stroke-width="1.5"/>
+  <text x="82" y="234" fill="#D8D38A" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="31" font-weight="700">인테리어 시공</text>
+  <text x="82" y="283" fill="#FFFFFF" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="32" font-weight="600">- 아파트 / 주택</text>
+  <text x="82" y="332" fill="#FFFFFF" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="32" font-weight="600">- 오피스 / 상가 / 식당</text>
+  <path d="M607 206V338" stroke="#8FAD9D" stroke-width="1.5"/>
+  <text x="637" y="235" fill="#FFFFFF" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="31" font-weight="600">철거 및 원상복구</text>
+  <text x="637" y="283" fill="#FFFFFF" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="31" font-weight="600">전기</text>
+  <text x="637" y="331" fill="#FFFFFF" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="31" font-weight="600">누수 · 방수</text>
+  <path d="M78 366H882" stroke="#8FAD9D" stroke-width="1.5"/>
+  <text x="882" y="467" fill="#FFFFFF" text-anchor="end" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="31" font-weight="700">“좋은 공간엔 이유가 있습니다.”</text>
+</svg>

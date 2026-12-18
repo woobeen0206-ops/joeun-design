@@ -801,11 +801,14 @@ body::selection {
 }
 
 .studio-intro strong {
-  margin-bottom: 16px;
+  display: inline;
+  margin: 0;
   color: var(--ink);
-  font-size: 1.05rem;
-  font-weight: 560;
+  font-size: inherit;
+  font-weight: 650;
 }
+
+.studio-intro p + p { margin-top: 14px; }
 
 .service-list {
   border-top: 1px solid var(--ink);

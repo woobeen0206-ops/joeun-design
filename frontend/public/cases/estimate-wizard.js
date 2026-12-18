@@ -136,8 +136,8 @@
   next.addEventListener('click',()=>{
     const qs=questions();if(!valid(qs[active]))return;
     if(qs[active].type==='review') {
-      const text='조은 디자인 상담 준비 내용\n(미접수 · 사진은 별도 전달)\n\n'+qs.filter(q=>q.type!=='review').map(q=>q.title+'\n'+summaryValue(q)).join('\n\n')+'\n\n추가 요청: '+(answers.notes||'없음');
-      const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='조은디자인-상담준비.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('saveStatus').textContent='상담 내용 파일을 저장했어요. 실제 상담은 전화로 문의해주세요.';return;
+      const text='이스트 디자인 상담 준비 내용\n(미접수 · 사진은 별도 전달)\n\n'+qs.filter(q=>q.type!=='review').map(q=>q.title+'\n'+summaryValue(q)).join('\n\n')+'\n\n추가 요청: '+(answers.notes||'없음');
+      const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='이스트디자인-상담준비.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('saveStatus').textContent='상담 내용 파일을 저장했어요. 실제 상담은 전화로 문의해주세요.';return;
     }
     if(qs[active+1].type==='review') {const missing=qs.findIndex(q=>q.type!=='review'&&!valid(q));if(missing!==-1){active=missing;render(true);return;}}
     active++;render(true);
