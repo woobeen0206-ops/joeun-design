@@ -101,15 +101,25 @@ body::selection { background: var(--ink); color: var(--paper); }
   border-color: #cbd7c7;
 }
 .hero-partnership {
-  order: 4;
-  margin: 55px 0 0;
-  gap: 16px;
-  opacity: .74;
+  order: 0;
+  margin: 0;
+  gap: 14px;
+  opacity: 1;
   transform: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
 }
-.hero-trust-logo { width: clamp(120px, 12vw, 170px); }
-.hero-ohouse-logo { width: clamp(100px, 9vw, 130px); }
-.hero-partnership-item strong { font-size: .68rem; }
+.hero-bottom .hero-partnership { flex-shrink: 0; }
+.hero-bottom .hero-partnership { margin-right: auto; }
+.hero-bottom .hero-controls { margin-left: auto; }
+.hero-trust-logo { width: clamp(120px, 12vw, 170px); filter: drop-shadow(0 1px 2px rgb(0 0 0 / .72)) saturate(1.28) brightness(1.2) contrast(1.14); }
+.hero-ohouse-logo { width: clamp(100px, 9vw, 130px); filter: drop-shadow(0 1px 2px rgb(0 0 0 / .72)) saturate(1.2) brightness(1.28) contrast(1.14); }
+.hero-daewoo-logo { width: 112px; height: 34px; object-fit: contain; filter: saturate(1.2) brightness(1.15) contrast(1.12) drop-shadow(0 1px 2px rgb(0 0 0 / .65)); }
+.hero-partnership-item strong { color: #fff; font-size: .68rem; text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
+.hero-partnership-item--text strong { color: #fff; font-size: .62rem; letter-spacing: -.04em; text-shadow: 0 1px 3px rgb(0 0 0 / .9); filter: brightness(1.2); }
 .hero-bottom {
   z-index: 3;
   left: calc(43% + 28px);
@@ -156,7 +166,7 @@ body::selection { background: var(--ink); color: var(--paper); }
   }
   .hero-content > .eyebrow { margin-bottom: 28px; }
   .hero-content h1 { font-size: clamp(2.7rem, 8vw, 4.5rem); }
-  .hero-partnership { margin-top: 38px; }
+  .hero-bottom .hero-partnership { gap: 10px; }
   .hero-controls { background: transparent; }
 }
 
@@ -172,7 +182,14 @@ body::selection { background: var(--ink); color: var(--paper); }
   .hero-content { padding: 39px var(--pad) 57px; }
   .hero-content h1 { font-size: clamp(2.6rem, 11vw, 3.55rem); line-height: 1.13; }
   .hero-content > p:not(.eyebrow) { font-size: .86rem; }
-  .hero-partnership { gap: 15px; }
-  .hero-trust-logo { width: 132px; }
-  .hero-ohouse-logo { width: 108px; }
+  .hero-bottom .hero-partnership { gap: 4px; padding: 0; }
+  .hero-bottom .hero-trust-logo { width: 56px; }
+  .hero-bottom .hero-ohouse-logo { width: 46px; }
+  .hero-bottom .hero-daewoo-logo { width: 54px; height: 22px; }
+  .hero-bottom .hero-partnership-item { gap: 3px; }
+  .hero-bottom .hero-partnership-item strong { font-size: .44rem; }
+  .hero-bottom .hero-partnership-item--text strong { font-size: .44rem; }
+  .hero-bottom .hero-partnership-divider { height: 28px; }
+  .hero-bottom .hero-controls { gap: 4px; }
+  .hero-bottom .hero-controls > button { width: 30px; height: 30px; }
 }
