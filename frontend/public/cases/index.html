@@ -191,20 +191,20 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
     <img class="brand-logo" src="assets/brand/east-design-official-ko-horizontal.png?v=20261218-official" alt="이스트 디자인" />
   </a>
   <nav class="desktop-nav" aria-label="주요 메뉴">
-    <a href="#projects">시공 사례</a><a href="concept-materials.html">컨셉 · 자재</a><a href="#onsite">시공 과정</a><a href="#studio">스튜디오</a><a href="#process">진행 안내</a>
+    <a href="#projects">시공 사례</a><a href="concept-materials.html">컨셉 · 자재</a><a href="#onsite">시공 과정</a><a href="studio.html">스튜디오</a><a href="#process">진행 안내</a>
     <a class="nav-cta" href="joeun-design-estimate.html">온라인 견적 서비스 준비 중</a>
   </nav>
   <button class="menu-button" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobile-nav">메뉴</button>
   <nav id="mobile-nav" class="mobile-nav" aria-label="모바일 메뉴" hidden>
     <button class="mobile-nav-close" type="button" id="mobileNavClose" aria-label="메뉴 닫기">×</button>
-    <a href="#projects">시공 사례</a><a href="concept-materials.html">컨셉 · 자재</a><a href="#onsite">시공 과정</a><a href="#studio">스튜디오</a><a href="#process">진행 안내</a>
+    <a href="#projects">시공 사례</a><a href="concept-materials.html">컨셉 · 자재</a><a href="#onsite">시공 과정</a><a href="studio.html">스튜디오</a><a href="#process">진행 안내</a>
     <a href="joeun-design-estimate.html">온라인 견적 서비스 준비 중</a>
   </nav>
 </header>
 
 <main id="main">
   <section class="main-hero">
-    <img id="heroImg" src="projects-assets/pyeongtaek-ichung/01-kitchen-overview.jpg" alt="평택 이충동 주방" />
+    <img id="heroImg" src="projects-assets/pyeongtaek-ichung/01-kitchen-overview.jpg" alt="평택 아파트 주방" />
     <div class="hero-shade"></div>
     <div class="page-wrap hero-content">
       <p class="eyebrow">EAST DESIGN</p>
@@ -315,24 +315,6 @@ img{display:block;width:100%;object-fit:cover}:focus-visible{outline:3px solid #
     </div>
   </section>
 
-  <section class="studio-section" id="studio">
-    <div class="page-wrap studio-grid">
-      <div>
-        <p class="eyebrow">The meaning of East Design</p>
-        <h2>동쪽에서 해가 뜨듯,<br />집에서도 새로운 하루가 시작됩니다.</h2>
-        <div class="studio-intro">
-          <p>이스트 디자인의 이름에는 동쪽을 뜻하는 <strong>EAST</strong>와, 반죽을 천천히 부풀리는 효모 <strong>YEAST</strong>의 의미를 함께 담았습니다.</p>
-          <p>우리가 살아가는 아시아의 일상에 맞춰 공간을 살피고, 작은 변화가 매일의 생활 속에서 자라나기를 바랍니다.</p>
-        </div>
-      </div>
-      <div class="service-list">
-        <article class="service-item"><span>01</span><h3>인테리어 디자인</h3></article>
-        <article class="service-item"><span>02</span><h3>설비 · 방수 · 누수</h3></article>
-        <article class="service-item"><span>03</span><h3>철거 · 부분 시공</h3></article>
-      </div>
-    </div>
-  </section>
-
   <section class="page-wrap process-section" id="process">
     <div class="section-heading">
       <div><p class="eyebrow">From first hello to home</p><h2>상담부터 마감 점검까지,<br />순서와 범위를 분명하게 안내합니다.</h2></div>
@@ -430,7 +412,7 @@ function mediaCountLabel(items) {
 const CASES = [
   {
     id: "pyeongtaek-ichung", category: "RESIDENTIAL", tab: "사례 10", no: "10",
-    name: "평택 이충동", meta: "주거공간 · 시공 사례",
+    name: "평택 아파트", meta: "주거공간 · 시공 사례",
     scope: "주방·거실·수납·방·욕실",
     photos: [
       ["pyeongtaek-ichung/01-kitchen-overview.jpg", "우드 수납장과 밝은 상판의 주방", "주방"],
@@ -579,7 +561,7 @@ const ONSITE = [
 ];
 
 const HERO = [
-  ["pyeongtaek-ichung/01-kitchen-overview.jpg", "평택 이충동 주방", "우드 수납장과 밝은 상판의 주방"],
+  ["pyeongtaek-ichung/01-kitchen-overview.jpg", "평택 아파트 주방", "우드 수납장과 밝은 상판의 주방"],
   ["case01-hero.jpg", "주방과 다이닝", "아파트 주방과 다이닝"],
   ["case08-reference/01-living-kitchen-wide.webp", "거실과 주방", "주방과 거실이 이어지는 아파트"],
   ["commercial-beomgye/01-rooftop-8.jpg", "딥그린 라운지", "상업공간 딥그린 라운지"],

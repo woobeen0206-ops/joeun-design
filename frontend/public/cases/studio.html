@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>이스트 디자인 · 스튜디오</title>
+  <meta name="description" content="이스트 디자인의 이름과 공간을 대하는 기준을 소개합니다." />
+  <link rel="icon" href="assets/brand/east-design-official-symbol.png" type="image/png" />
+  <style>
+    :root { --ink:#272923; --green:#1f4b3c; --paper:#faf8f3; --cream:#f2f0ea; --soft:#716f66; --line:#d6d0c5; --pad:clamp(20px,4.8vw,76px); }
+    * { box-sizing:border-box; }
+    html { background:var(--cream); }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:Pretendard Variable,Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; letter-spacing:-.02em; }
+    a { color:inherit; text-decoration:none; }
+    .site-header { display:flex; align-items:center; justify-content:space-between; min-height:82px; padding:20px var(--pad); background:var(--paper); border-bottom:1px solid var(--line); }
+    .brand-logo { width:190px; height:auto; }
+    .back-link { color:var(--green); font-size:.86rem; }
+    main { max-width:1380px; margin:0 auto; padding:clamp(78px,12vw,170px) var(--pad); }
+    .eyebrow { margin:0 0 26px; color:var(--green); font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+    .studio-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr); gap:clamp(50px,10vw,150px); align-items:start; }
+    h1 { max-width:760px; margin:0 0 42px; font-size:clamp(2.6rem,5.8vw,6.2rem); line-height:1.08; font-weight:500; letter-spacing:-.075em; word-break:keep-all; text-wrap:balance; }
+    .intro { max-width:560px; color:var(--soft); font-size:1.02rem; line-height:1.9; }
+    .intro strong { color:var(--ink); font-weight:700; }
+    .service-list { border-top:1px solid var(--ink); }
+    .service-item { display:grid; grid-template-columns:42px 1fr; gap:20px; align-items:baseline; padding:28px 0; border-bottom:1px solid var(--line); }
+    .service-item span { color:var(--green); font-size:.8rem; letter-spacing:.1em; }
+    .service-item h2 { margin:0; font-size:clamp(1.4rem,2.5vw,2.2rem); font-weight:500; letter-spacing:-.06em; }
+    .studio-note { margin-top:clamp(90px,14vw,190px); padding-top:28px; border-top:1px solid var(--line); color:var(--soft); line-height:1.8; }
+    @media (max-width:760px) { .site-header { min-height:70px; padding-block:16px; } .brand-logo { width:165px; } .studio-grid { grid-template-columns:1fr; gap:70px; } h1 { font-size:clamp(2.5rem,11vw,4.2rem); line-height:1.12; } .intro { font-size:.94rem; } main { padding-top:78px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" aria-label="이스트 디자인 홈"><img class="brand-logo" src="assets/brand/east-design-official-ko-horizontal.png" alt="이스트 디자인" /></a>
+    <a class="back-link" href="index.html">시공 사례로 돌아가기 ↗</a>
+  </header>
+  <main>
+    <p class="eyebrow">The meaning of East Design</p>
+    <div class="studio-grid">
+      <div>
+        <h1>매일의 장면을<br />더 나은 공간으로 만듭니다.</h1>
+        <div class="intro">
+          <p>이스트 디자인의 <strong>EAST</strong>는 새로운 방향을, <strong>YEAST</strong>는 시간이 지나며 천천히 부풀어 오르는 가능성을 뜻합니다.</p>
+          <p>우리가 살아가는 아시아의 일상에 맞춰 공간을 살피고, 작은 변화가 매일의 생활 속에서 오래 이어지도록 설계합니다.</p>
+        </div>
+      </div>
+      <div class="service-list" aria-label="이스트 디자인이 제공하는 작업">
+        <article class="service-item"><span>01</span><h2>인테리어 디자인</h2></article>
+        <article class="service-item"><span>02</span><h2>설비 · 방수 · 누수</h2></article>
+        <article class="service-item"><span>03</span><h2>철거 · 부분 시공</h2></article>
+      </div>
+    </div>
+    <p class="studio-note">좋은 공간은 한 번에 완성되지 않습니다. 상담과 현장 확인, 설계와 시공의 과정을 차분히 쌓아 생활에 맞는 집을 완성합니다.</p>
+  </main>
+</body>
+</html>
